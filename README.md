@@ -1,8 +1,12 @@
 # EXT2 Filesystem
 
-I built this ext2-style filesystem in C at Soongsil University's Network Computing Lab.
-It stores the disk in memory. You can create files and directories, inspect inodes
-and see how the filesystem allocates blocks as a file grows.
+This ext2-style filesystem runs on a simulated disk in memory. You can create
+files and directories, inspect inodes and see how the filesystem allocates
+blocks as a file grows.
+
+I worked on the original C prototype in 2021 at Soongsil University's Network
+Computing Lab (NC Lab). I later used AI coding tools to help fix bugs and
+update the build for newer compilers. See the [change log](CHANGES.md) for details.
 
 The disk lasts until you exit the shell. Its format is incompatible with Linux ext2.
 For example, `inode.blocks` counts data blocks here, while Linux ext2 counts 512-byte sectors.
@@ -120,5 +124,3 @@ The boot block precedes group 0.
 - [ext2.c](ext2.c) implements allocation, lookup, reads and writes. The inode has 12 direct pointers and one pointer for each of the three levels of indirection.
 - [ext2.h](ext2.h) defines the disk structures. Each 2,048-byte directory block holds 64 entries of 32 bytes.
 - [disksim.c](disksim.c) reads and writes sectors in memory. A filesystem block spans two sectors.
-
-See [CHANGES.md](CHANGES.md) for fixes to the original lab implementation.
